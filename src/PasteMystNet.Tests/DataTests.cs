@@ -1,4 +1,4 @@
-﻿namespace PasteMystNet.Tests;
+namespace PasteMystNet.Tests;
 
 public class DataTests
 {

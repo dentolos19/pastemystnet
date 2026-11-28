@@ -1,40 +1,63 @@
-<h1>
-  <img src="docs/icon.png" alt="Icon" height="30">
-  <span>PasteMyst.NET</span>
-</h1>
+<img alt="PasteMyst.NET" src="banner.png">
 
-[![NuGet Version](https://img.shields.io/nuget/v/PasteMystNet?logo=nuget)](https://nuget.org/packages/PasteMystNet)
-[![NuGet Downloads](https://img.shields.io/nuget/dt/PasteMystNet)](https://nuget.org/packages/PasteMystNet)
+---
 
-> [!warning]
-> This project is no longer actively maintained, occasional commits may only introduce repository structural changes. Use this library at your own risk.
+PasteMyst.NET is a .NET Standard 2.1 library that wraps the [PasteMyst](https://paste.myst.rs) v2 API, so .NET applications can create, read, edit, and delete pastes and look up users and languages with typed models.
 
-A simple .NET API wrapper for [pastemyst](https://paste.myst.rs)!
+The project is no longer actively maintained, and occasional commits may only change the repository structure. Use the library at your own risk.
 
-## ⚒️ Usage
+## Features
 
-Go check out [the wiki](https://github.com/dentolos19/PasteMystNet/wiki) to learn how to use this in your project!
+- **Pastes**: Get, create, edit, and delete pastes, including private, public, and multi-pasty pastes.
+- **Users**: Check whether a user exists, get public profiles, and read the current user and their pastes with a token.
+- **Data**: Look up languages by name or extension and get the number of active pastes.
+- **Time**: Convert a paste's expiration duration into a Unix timestamp or `DateTime`.
+- **Errors**: Throw a `PasteMystException` with the status code and request URL when the API returns an error.
 
-## 🧑‍💻 Contributing
+## Tech Stack
 
-Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
+- [.NET Standard 2.1](https://learn.microsoft.com/dotnet/standard/net-standard) for the library.
+- [System.Text.Json](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/overview) for API serialization.
+- [NUnit](https://nunit.org) and [DotNetEnv](https://github.com/tonerdo/dotnet-env) for the live API tests.
 
-### Prerequisities
+## Getting Started
 
-- [.NET](https://dot.net) 8+
+### Prerequisites
 
-### Installation
+- [.NET SDK](https://dotnet.microsoft.com/download) 8.0 or newer, with the .NET 8 runtime for the tests
+- [Just](https://just.systems)
 
-1. Clone the repo: `git clone https://github.com/dentolos19/pastemystnet.git`
-2. Get your API key from [pastemyst](https://paste.myst.rs/user/settings).
-3. Use the template `.env.template` and create a file named `.env` inside the project `PasteMystNet.Tests` and enter your key.
-4. Restore dependencies: `dotnet restore` (optional)
-5. Test the library: `dotnet test` or use the built-in tests runner in your IDE (recommended)
+### Setup
 
-## 💖 Credits
+1. Copy the test project's `.env.template` to `.env` and fill in your token from the [PasteMyst settings](https://paste.myst.rs/user/settings).
 
-- Icon from [pastemyst](https://paste.myst.rs), edited by me.
+   ```sh
+   cp src/PasteMystNet.Tests/.env.template src/PasteMystNet.Tests/.env
+   ```
 
-# 📜 License
+2. Restore the dependencies.
 
-Distributed under the MIT License. See [LICENSE](./LICENSE) for more information.
+   ```sh
+   just setup
+   ```
+
+3. Run the tests against the live API.
+
+   ```sh
+   just start
+   ```
+
+To use the library in your own project, install the package from NuGet.
+
+```sh
+dotnet add package PasteMystNet
+```
+
+## Documentation
+
+- [Wiki](https://github.com/dentolos19/PasteMystNet/wiki)
+- [Publishing](docs/guides/publishing.md)
+
+## License
+
+Licensed under the [MIT License](LICENSE).
