@@ -55,6 +55,9 @@ dotnet add package PasteMystNet
 
 ## Documentation
 
+- [Agent Instructions](AGENTS.md)
+- [Product Specifications](PRODUCT.md)
+- [Documentation Guidelines](docs/README.md)
 - [Wiki](https://github.com/dentolos19/PasteMystNet/wiki)
 - [Publishing](docs/guides/publishing.md)
 
