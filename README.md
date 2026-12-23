@@ -18,33 +18,27 @@ The project is no longer actively maintained, and occasional commits may only ch
 
 - [.NET Standard 2.1](https://learn.microsoft.com/dotnet/standard/net-standard) for the library.
 - [System.Text.Json](https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/overview) for API serialization.
-- [NUnit](https://nunit.org) and [DotNetEnv](https://github.com/tonerdo/dotnet-env) for the live API tests.
+- [xUnit](https://xunit.net) for the tests, which never call the live API.
 
 ## Getting Started
 
 ### Prerequisites
 
-- [.NET SDK](https://dotnet.microsoft.com/download) 8.0 or newer, with the .NET 8 runtime for the tests
+- [.NET SDK](https://dotnet.microsoft.com/download) 10.0 or newer
 - [Just](https://just.systems)
 
 ### Setup
 
-1. Copy the test project's `.env.template` to `.env` and fill in your token from the [PasteMyst settings](https://paste.myst.rs/user/settings).
-
-   ```sh
-   cp src/PasteMystNet.Tests/.env.template src/PasteMystNet.Tests/.env
-   ```
-
-2. Restore the dependencies.
+1. Restore the dependencies.
 
    ```sh
    just setup
    ```
 
-3. Run the tests against the live API.
+2. Run the tests.
 
    ```sh
-   just start
+   just test
    ```
 
 To use the library in your own project, install the package from NuGet.
