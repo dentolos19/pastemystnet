@@ -5,16 +5,17 @@ The repository has no release workflow, so the NuGet package is published by han
 ## NuGet Package
 
 1. Bump `Version` in [`PasteMystNet.csproj`](../../src/PasteMystNet/PasteMystNet.csproj).
-2. Check and build the solution.
+2. Check, build, and test the solution.
 
    ```sh
    just check
+   just test
    ```
 
-3. Pack the library. The project includes [`docs/icon.png`](../icon.png) as the package icon.
+3. Pack the library, comparing its public API with the last published version. The project includes [`docs/icon.png`](../icon.png) as the package icon.
 
    ```sh
-   dotnet pack src/PasteMystNet -c Release -o .tmp/packages
+   dotnet pack src/PasteMystNet -c Release -o .tmp/packages -p:EnablePackageValidation=true -p:PackageValidationBaselineVersion=<last-version>
    ```
 
 4. Push the package with an API key from your [NuGet account](https://www.nuget.org/account/apikeys).
