@@ -9,7 +9,7 @@ public class PasteMystEdit
     /// </summary>
     [JsonInclude]
     [JsonPropertyName("_id")]
-    public string Id { get; private set; }
+    public string Id { get; private set; } = null!;
 
     /// <summary>
     /// ID of the edit. Multiple edits can share the same ID showing that multiple fields were changed at the same time.
@@ -30,14 +30,14 @@ public class PasteMystEdit
     /// </summary>
     [JsonInclude]
     [JsonPropertyName("metadata")]
-    public IReadOnlyList<string> Metadata { get; private set; }
+    public IReadOnlyList<string> Metadata { get; private set; } = null!;
 
     /// <summary>
     /// Actual paste edit. It stores old data before the edit modified the current paste.
     /// </summary>
     [JsonInclude]
     [JsonPropertyName("edit")]
-    public string Edit { get; private set; }
+    public string Edit { get; private set; } = null!;
 
     /// <summary>
     /// Unix time of when the edit was made.

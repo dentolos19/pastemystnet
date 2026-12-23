@@ -10,7 +10,7 @@ public class PasteMystEditForm(PasteMystPaste paste)
     public bool IsPublic { get; set; } = paste.IsPublic;
 
     public IList<string> Tags { get; set; } =
-        (IList<string>)paste.Tags;
+        paste.Tags?.ToList() ?? [];
 
     public IList<PasteMystPastyForm> Pasties { get; set; } =
         paste.Pasties.Select(pasty => new PasteMystPastyForm(pasty)).ToList();
@@ -24,7 +24,7 @@ public class PasteMystEditForm(PasteMystPaste paste)
             ["isPublic"] = IsPublic,
             ["pasties"] = new JsonArray(Pasties.Select(pasty => (JsonNode)pasty.ToJson()).ToArray())
         };
-        if (Tags is { Count: > 0 })
+        if (Tags is not null)
             json["tags"] = string.Join(',', Tags);
         return json;
     }

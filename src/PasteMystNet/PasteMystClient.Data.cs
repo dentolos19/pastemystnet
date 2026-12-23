@@ -1,4 +1,4 @@
-using System.Text.Json;
+using System.Globalization;
 using System.Text.Json.Nodes;
 
 namespace PasteMystNet;
@@ -8,37 +8,61 @@ public partial class PasteMystClient
     /// <summary>
     /// Gets the information for a specific language by name.
     /// </summary>
-    public async Task<PasteMystLanguage> GetLanguageByNameAsync(string name)
+    public Task<PasteMystLanguage> GetLanguageByNameAsync(string name)
     {
-        name = Uri.EscapeDataString(name); // make it percentage-encoded
-        var response = await _httpClient.GetAsync($"data/language?name={name}");
-        await PasteMystUtils.ValidateResponseAsync(response);
-        return JsonSerializer.Deserialize<PasteMystLanguage>(await response.Content.ReadAsStringAsync())!;
+        return GetLanguageByNameAsync(name, CancellationToken.None);
+    }
+
+    /// <inheritdoc cref="GetLanguageByNameAsync(string)"/>
+    public Task<PasteMystLanguage> GetLanguageByNameAsync(string name, CancellationToken cancellationToken)
+    {
+        return SendAsync<PasteMystLanguage>(
+            HttpMethod.Get,
+            $"data/language?name={Escape(name)}",
+            cancellationToken
+        );
     }
 
     /// <summary>
     /// Gets the information for a specific language by extension.
     /// You don't need to include the leading dot in the extension.
     /// </summary>
-    public async Task<PasteMystLanguage> GetLanguageByExtensionAsync(string extension)
+    public Task<PasteMystLanguage> GetLanguageByExtensionAsync(string extension)
     {
-        var response = await _httpClient.GetAsync($"data/languageExt?extension={extension}");
-        await PasteMystUtils.ValidateResponseAsync(response);
-        return JsonSerializer.Deserialize<PasteMystLanguage>(await response.Content.ReadAsStringAsync())!;
+        return GetLanguageByExtensionAsync(extension, CancellationToken.None);
+    }
+
+    /// <inheritdoc cref="GetLanguageByExtensionAsync(string)"/>
+    public Task<PasteMystLanguage> GetLanguageByExtensionAsync(string extension, CancellationToken cancellationToken)
+    {
+        return SendAsync<PasteMystLanguage>(
+            HttpMethod.Get,
+            $"data/languageExt?extension={Escape(extension)}",
+            cancellationToken
+        );
     }
 
     /// <summary>
     /// Gets the number of currently active pastes.
     /// Returns <c>0</c> when unable to parse the value.
     /// </summary>
-    public async Task<int> GetActivePastesAsync()
+    public Task<int> GetActivePastesAsync()
     {
-        var response = await _httpClient.GetAsync("data/numPastes");
-        await PasteMystUtils.ValidateResponseAsync(response);
-        var valueString =
-            JsonSerializer.Deserialize<JsonObject>(
-                await response.Content.ReadAsStringAsync()
-            )?["numPastes"];
-        return int.TryParse(valueString?.ToString(), out var value) ? value : 0;
+        return GetActivePastesAsync(CancellationToken.None);
+    }
+
+    /// <inheritdoc cref="GetActivePastesAsync()"/>
+    public async Task<int> GetActivePastesAsync(CancellationToken cancellationToken)
+    {
+        var json = await SendAsync<JsonObject?>(HttpMethod.Get, "data/numPastes", cancellationToken)
+            .ConfigureAwait(false);
+        return int.TryParse(
+            json?["numPastes"]?.ToString(),
+            NumberStyles.Integer,
+            CultureInfo.InvariantCulture,
+            out var value
+        )
+            ? value
+            : 0;
     }
 }

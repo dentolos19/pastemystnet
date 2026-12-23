@@ -9,28 +9,28 @@ public class PasteMystUser
     /// </summary>
     [JsonInclude]
     [JsonPropertyName("_id")]
-    public string Id { get; private set; }
+    public string Id { get; private set; } = null!;
 
     /// <summary>
     /// Username of the user.
     /// </summary>
     [JsonInclude]
     [JsonPropertyName("username")]
-    public string Username { get; private set; }
+    public string Username { get; private set; } = null!;
 
     /// <summary>
     /// URL of their avatar.
     /// </summary>
     [JsonInclude]
     [JsonPropertyName("avatarUrl")]
-    public Uri AvatarUrl { get; private set; }
+    public Uri AvatarUrl { get; private set; } = null!;
 
     /// <summary>
     /// The default language of the user.
     /// </summary>
     [JsonInclude]
     [JsonPropertyName("defaultLang")]
-    public string DefaultLanguage { get; private set; }
+    public string DefaultLanguage { get; private set; } = null!;
 
     /// <summary>
     /// Whether if they have a public profile.

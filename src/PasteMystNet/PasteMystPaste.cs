@@ -9,21 +9,21 @@ public class PasteMystPaste
     /// </summary>
     [JsonInclude]
     [JsonPropertyName("_id")]
-    public string Id { get; private set; }
+    public string Id { get; private set; } = null!;
 
     /// <summary>
     /// ID of the owner.
     /// </summary>
     [JsonInclude]
     [JsonPropertyName("ownerId")]
-    public string OwnerId { get; private set; }
+    public string OwnerId { get; private set; } = null!;
 
     /// <summary>
     /// Title of the paste.
     /// </summary>
     [JsonInclude]
     [JsonPropertyName("title")]
-    public string Title { get; private set; }
+    public string Title { get; private set; } = null!;
 
     /// <summary>
     /// Unix time of when the paste was created.
@@ -37,7 +37,7 @@ public class PasteMystPaste
     /// </summary>
     [JsonInclude]
     [JsonPropertyName("expiresIn")]
-    public string ExpiresIn { get; private set; }
+    public string ExpiresIn { get; private set; } = null!;
 
     /// <summary>
     /// When the paste will be deleted. The value defaults to 0 when expiration is set to never.
@@ -72,21 +72,21 @@ public class PasteMystPaste
     /// </summary>
     [JsonInclude]
     [JsonPropertyName("tags")]
-    public IReadOnlyList<string> Tags { get; private set; }
+    public IReadOnlyList<string> Tags { get; private set; } = null!;
 
     /// <summary>
     /// List of pasties.
     /// </summary>
     [JsonInclude]
     [JsonPropertyName("pasties")]
-    public IReadOnlyList<PasteMystPasty> Pasties { get; private set; }
+    public IReadOnlyList<PasteMystPasty> Pasties { get; private set; } = null!;
 
     /// <summary>
     /// List of edits.
     /// </summary>
     [JsonInclude]
     [JsonPropertyName("edits")]
-    public IReadOnlyList<PasteMystEdit> Edits { get; private set; }
+    public IReadOnlyList<PasteMystEdit> Edits { get; private set; } = null!;
 
     public Uri Url => new($"https://paste.myst.rs/{Id}");
     public bool HasOwner => !string.IsNullOrEmpty(OwnerId);

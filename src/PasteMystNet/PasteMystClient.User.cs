@@ -1,4 +1,4 @@
-using System.Text.Json;
+using System.Net;
 
 namespace PasteMystNet;
 
@@ -7,39 +7,61 @@ public partial class PasteMystClient
     /// <summary>
     /// Checks if a user exists by their username.
     /// </summary>
-    public async Task<bool> UserExistsAsync(string username)
+    public Task<bool> UserExistsAsync(string username)
     {
-        var response = await _httpClient.GetAsync($"user/{username}/exists");
-        return response.IsSuccessStatusCode;
+        return UserExistsAsync(username, CancellationToken.None);
+    }
+
+    /// <inheritdoc cref="UserExistsAsync(string)"/>
+    public async Task<bool> UserExistsAsync(string username, CancellationToken cancellationToken)
+    {
+        using var response = await _httpClient.GetAsync($"user/{Escape(username)}/exists", cancellationToken)
+            .ConfigureAwait(false);
+        if (response.StatusCode == HttpStatusCode.NotFound)
+            return false;
+        await PasteMystUtils.ValidateResponseAsync(response).ConfigureAwait(false);
+        return true;
     }
 
     /// <summary>
     /// Gets a user's information by their username.
     /// </summary>
-    public async Task<PasteMystUser> GetUserAsync(string username)
+    public Task<PasteMystUser> GetUserAsync(string username)
     {
-        var response = await _httpClient.GetAsync($"user/{username}");
-        await PasteMystUtils.ValidateResponseAsync(response);
-        return JsonSerializer.Deserialize<PasteMystUser>(await response.Content.ReadAsStringAsync())!;
+        return GetUserAsync(username, CancellationToken.None);
+    }
+
+    /// <inheritdoc cref="GetUserAsync(string)"/>
+    public Task<PasteMystUser> GetUserAsync(string username, CancellationToken cancellationToken)
+    {
+        return SendAsync<PasteMystUser>(HttpMethod.Get, $"user/{Escape(username)}", cancellationToken);
     }
 
     /// <summary>
     /// Gets the current user's information. Requires authorization.
     /// </summary>
-    public async Task<PasteMystCurrentUser> GetCurrentUserAsync()
+    public Task<PasteMystCurrentUser> GetCurrentUserAsync()
     {
-        var response = await _httpClient.GetAsync("user/self");
-        await PasteMystUtils.ValidateResponseAsync(response);
-        return JsonSerializer.Deserialize<PasteMystCurrentUser>(await response.Content.ReadAsStringAsync())!;
+        return GetCurrentUserAsync(CancellationToken.None);
+    }
+
+    /// <inheritdoc cref="GetCurrentUserAsync()"/>
+    public Task<PasteMystCurrentUser> GetCurrentUserAsync(CancellationToken cancellationToken)
+    {
+        return SendAsync<PasteMystCurrentUser>(HttpMethod.Get, "user/self", cancellationToken);
     }
 
     /// <summary>
     /// Gets the current user's paste IDs. Requires authorization.
     /// </summary>
-    public async Task<IReadOnlyList<string>> GetCurrentUserPastesAsync()
+    public Task<IReadOnlyList<string>> GetCurrentUserPastesAsync()
     {
-        var response = await _httpClient.GetAsync("user/self/pastes");
-        await PasteMystUtils.ValidateResponseAsync(response);
-        return JsonSerializer.Deserialize<string[]>(await response.Content.ReadAsStringAsync())!;
+        return GetCurrentUserPastesAsync(CancellationToken.None);
+    }
+
+    /// <inheritdoc cref="GetCurrentUserPastesAsync()"/>
+    public async Task<IReadOnlyList<string>> GetCurrentUserPastesAsync(CancellationToken cancellationToken)
+    {
+        return await SendAsync<string[]>(HttpMethod.Get, "user/self/pastes", cancellationToken).ConfigureAwait(false);
     }
 }
